@@ -1,0 +1,227 @@
+{
+"version": "13c5a63c",
+"files": [
+{
+"path": "mic-worklet.js",
+"size": 355,
+"sha256": "b8672b3e213929e0b6b7b40850b95749d8876b77df075e0552d76f6ed0f8a5d5",
+"type": "text/javascript; charset=utf-8"
+},
+{
+"path": "manifest.webmanifest",
+"size": 404,
+"sha256": "90161259c0e1fa4fc9f700ec4a907ba8a2d50dd428b8d8388e71660d928765f5",
+"type": "application/manifest+json"
+},
+{
+"path": "models/models.json",
+"size": 502,
+"sha256": "db665231cd9937f6818a4858d70f932b53e005d4d979bdc30e0d0bfacf279e2f",
+"type": "application/json"
+},
+{
+"path": "models/tokens.txt",
+"size": 769,
+"sha256": "f8e042a0c9130532b22d03ec7cae2f75a23fbec70c450c31a8efb51787b2b8fe",
+"type": "text/plain; charset=utf-8"
+},
+{
+"path": "index.html",
+"size": 1003,
+"sha256": "5ea51f00cbf73160cf13029973b4a082e5a30f8712957b865207a95e12e82113",
+"type": "text/html; charset=utf-8"
+},
+{
+"path": "licenses/onnxruntime-LICENSE.txt",
+"size": 1073,
+"sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+"type": "text/plain; charset=utf-8"
+},
+{
+"path": "ears.js",
+"size": 1160,
+"sha256": "3c35ee7687ac333f939f581cc9a0b7f3574e4b44d4540bcc89b6cd8b57d2545a",
+"type": "text/javascript; charset=utf-8"
+},
+{
+"path": "licenses.txt",
+"size": 1165,
+"sha256": "65d6d63bc39d2739e9600f104837bf7717f8771e9805fe745f7a57d37d564970",
+"type": "text/plain; charset=utf-8"
+},
+{
+"path": "vote.js",
+"size": 1982,
+"sha256": "6f65713ef11b89ca711e030125dbfcfcb08ca953bbd324e22edbc3679e831c66",
+"type": "text/javascript; charset=utf-8"
+},
+{
+"path": "fbank.js",
+"size": 2559,
+"sha256": "607dbaa9d0a796ef6a81f3a9b7baec9d51653249d158e793a68c40529ee9f108",
+"type": "text/javascript; charset=utf-8"
+},
+{
+"path": "install.js",
+"size": 3366,
+"sha256": "97171d3aa98c906c35c7e27aa5222fc6087291839100dd2c0afc14ecfcec394e",
+"type": "text/javascript; charset=utf-8"
+},
+{
+"path": "pack.js",
+"size": 4415,
+"sha256": "5a15cfbe9d7ac6ae8a80f1469a89426d1a3edf93d16336500e6eee91ade16234",
+"type": "text/javascript; charset=utf-8"
+},
+{
+"path": "ear-worker.js",
+"size": 4772,
+"sha256": "0fff3f3bbdb041e49ce2b97d1bb4a3b98506915f40e443e22ee718ffd0a00ed9",
+"type": "text/javascript; charset=utf-8"
+},
+{
+"path": "rec.js",
+"size": 5504,
+"sha256": "b21e2a2ff4038fc0aeef601a0733c002d3cdc0cc0a59840b066500824acca31d",
+"type": "text/javascript; charset=utf-8"
+},
+{
+"path": "judge.js",
+"size": 6279,
+"sha256": "ef6a85beed920de7eeadfdc1da4b0c0cec9951db21bd3990409f329eca3ce37a",
+"type": "text/javascript; charset=utf-8"
+},
+{
+"path": "icons/180.png",
+"size": 6665,
+"sha256": "620ece7125b38816e5f4ee05a1432189900a88588da732d13018312a005b8e84",
+"type": "image/png"
+},
+{
+"path": "store.js",
+"size": 6768,
+"sha256": "195f6bb1c4e19606751281ad85025093fd4cf3e66c27d0955a5c7f776068e267",
+"type": "text/javascript; charset=utf-8"
+},
+{
+"path": "icons/192.png",
+"size": 7048,
+"sha256": "eef396d3451c179124bb82f7d3fe0c16affdb04ab6eb79ede19225863b736762",
+"type": "image/png"
+},
+{
+"path": "licenses/pronunciada-NOTICE.txt",
+"size": 8658,
+"sha256": "ea86ffee67f32cb2103bdac65a15f5c6c116431c8571a14c93c5bbe737e81be6",
+"type": "text/plain; charset=utf-8"
+},
+{
+"path": "style.css",
+"size": 8777,
+"sha256": "e46a0837cdcbf78f0656674ec1837dd44edf46caa98ed10d19d740d1460e6d30",
+"type": "text/css; charset=utf-8"
+},
+{
+"path": "tips.js",
+"size": 9020,
+"sha256": "cb6a27b8eb1f25b83e012f0582bc099eab93e41e18ce63c0ca914a21e70f4045",
+"type": "text/javascript; charset=utf-8"
+},
+{
+"path": "licenses/pronunciada-LICENSE.txt",
+"size": 11358,
+"sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+"type": "text/plain; charset=utf-8"
+},
+{
+"path": "icons/512m.png",
+"size": 14938,
+"sha256": "8a927b72af62baf17796262068116fd426016821c898bc7c27048f0483241a43",
+"type": "image/png"
+},
+{
+"path": "icons/512.png",
+"size": 19139,
+"sha256": "2a83c7f1da55389670d6b7032af36f9a932f2863095520563aa5d2fd9c4926d0",
+"type": "image/png"
+},
+{
+"path": "vendor/ort-wasm-simd-threaded.mjs",
+"size": 24738,
+"sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+"type": "text/javascript; charset=utf-8"
+},
+{
+"path": "app.js",
+"size": 29751,
+"sha256": "cd40805b7d747579025aabeb05d72d126df0e4c3c146c8729006d36243f69da9",
+"type": "text/javascript; charset=utf-8"
+},
+{
+"path": "vendor/ort.wasm.min.mjs",
+"size": 53725,
+"sha256": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
+"type": "text/javascript; charset=utf-8"
+},
+{
+"path": "vendor/pronunciada-module.mjs",
+"size": 74023,
+"sha256": "2c0487f12eb89452053bc6c59997cc26a273d593d65a9a0b5009494314692869",
+"type": "text/javascript; charset=utf-8"
+},
+{
+"path": "models/zipa.3.bin",
+"size": 10677672,
+"sha256": "291f047766023dc46211e0eaaaa89e333c835d8ee41270703d03f4caa5caa915",
+"type": "application/octet-stream"
+},
+{
+"path": "models/pron.1.bin",
+"size": 10807363,
+"sha256": "2575882bdc093f4de2e69fc72c60a5f54c63519af38ed5cf85ec6737b422abd3",
+"type": "application/octet-stream"
+},
+{
+"path": "vendor/pronunciada-module.wasm",
+"size": 13315347,
+"sha256": "def4a43f7d3a2dff818d2acffb9bd5566ab0b966a2fe099ec931ae8ef80c7503",
+"type": "application/wasm"
+},
+{
+"path": "models/pronEn.0.bin",
+"size": 14218520,
+"sha256": "9d0a4a581963a769a0881e6fd9087eef078c87c6374a875a8bd9b27806c1b7e6",
+"type": "application/octet-stream"
+},
+{
+"path": "vendor/ort-wasm-simd-threaded.wasm",
+"size": 14848852,
+"sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+"type": "application/wasm"
+},
+{
+"path": "models/zipa.1.bin",
+"size": 20000000,
+"sha256": "fabdfe35c937fce9fd2af92063bc8c8bee11d61c944302783172887aee8ee454",
+"type": "application/octet-stream"
+},
+{
+"path": "models/zipa.0.bin",
+"size": 20000000,
+"sha256": "172786da2a075a0c2fa330c9cb09596eeb8d364824efb1312413b03729fe21da",
+"type": "application/octet-stream"
+},
+{
+"path": "models/zipa.2.bin",
+"size": 20000000,
+"sha256": "53b55dadafac1a66e00d8141bfca307b555ee5e6999d3308c42f62bb59bf022a",
+"type": "application/octet-stream"
+},
+{
+"path": "models/pron.0.bin",
+"size": 20000000,
+"sha256": "b98a684eec2c172d895d8e4414a2efb0a2df0507ef9efb6e12631bfa84510fe0",
+"type": "application/octet-stream"
+}
+]
+}

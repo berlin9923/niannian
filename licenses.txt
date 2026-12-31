@@ -1,0 +1,17 @@
+這個網頁用到的東西，和它們的授權。模型都原樣使用，沒有再訓練、沒有改過內容（只有把大檔切成幾塊，打開時再接回去）。
+
+第一位老師：ZIPA small（CTC，500k，INT8）
+  Zhu et al., "ZIPA: A family of efficient models for multilingual phone recognition"
+  huggingface.co/anyspeech/zipa-small-crctc-500k
+  授權：Creative Commons Attribution 4.0 (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+
+第二位老師：Pronunciada 2.1.0
+  授權：Apache License 2.0。完整授權和聲明在同一個網站的 licenses/ 資料夾。
+  裡面用到 Ciada（Apache-2.0）、ZIPA（CC BY 4.0）、kaldi-native-fbank（Apache-2.0）、KISS FFT（BSD-3-Clause）、Eigen（MPL-2.0）、ONNX Runtime（MIT）。
+
+算模型的程式：onnxruntime-web 1.31.1，(C) Microsoft Corporation，MIT License
+
+教材檔裡的合成示範音：用 Kokoro-82M（Apache License 2.0）合成，不是真人
+  huggingface.co/hexgrad/Kokoro-82M
+
+單字、音標和示範音都在教材檔裡，不在這個網頁裡。家裡自己放進去的教材檔只留在自己的裝置，課本內容的著作權屬於原出版社。
