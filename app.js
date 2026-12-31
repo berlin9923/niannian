@@ -5,7 +5,7 @@ import * as store from './store.js';
 import * as ears from './ears.js';
 import * as mic from './rec.js';
 import * as inst from './install.js';
-export const VER = 'say-2', EARS = 'zipa-small-int8+pronunciada-2.1.0', RULES = 1;
+export const VER = 'say-3', EARS = 'zipa-small-int8+pronunciada-2.1.0', RULES = 1;
 const root = document.getElementById('app'), TEST = new URLSearchParams(location.search).has('test');
 const h = (tag, at, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(at || {})) { if (v === null || v === undefined || v === false) continue; if (k === 'on') e.addEventListener('click', v); else if (k === 'class') e.className = v; else e.setAttribute(k, v === true ? '' : v); } for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k); return e; };
 const show = (...k) => { root.replaceChildren(...k.flat().filter(Boolean)); window.scrollTo(0, 0); };
@@ -77,6 +77,7 @@ function map() {
 }
 
 // ── 念一個字 ──
+const ACC = { us: '美式', uk: '英式' }, demoName = () => (U.acc.demo ? `聽${ACC[U.acc.demo]}（示範）` : '聽示範');
 let turn = 0;
 function word(id) {
   hush(); const w = W[id], my = ++turn, i = ORDER.indexOf(id); let yellow = 0, reds = 0, mine = null, listening = null, busy = false; const alive = () => my === turn;
@@ -86,11 +87,11 @@ function word(id) {
   const tiles = h('div', { class: 'tiles en' }, cells), panel = h('section', { class: 'panel' }), ring = h('i', { class: 'ring' }), btn = h('button', { class: 'mic', on: () => press() }, ring, h('span', {}, '按一下，念'));
   const lamps = h('div', { class: 'lamps', role: 'img', 'aria-label': '還沒念' }, h('i', { class: 'lr' }), h('i', { class: 'ly' }), h('i', { class: 'lg' }));
   const setLamp = (c) => { lamps.className = 'lamps on-' + c; lamps.setAttribute('aria-label', LIGHT[c] || ''); };
-  const two = U.uk.includes(id);
-  const listenBtns = () => [h('button', { class: 'soft', on: async () => { if (!listening) play(await demo(id)); } }, two ? '聽示範（美式）' : '聽示範'), U.files['snd/b-' + id + '.mp3'] && h('button', { class: 'soft', on: async () => { if (!listening) play(await bookSound(id)); } }, two ? '聽課本（英式，也對）' : '聽課本'), mine && h('button', { class: 'soft', on: () => { if (!listening) play(raw(mine, 16000)); } }, '聽我剛才念的')];
+  const book = !!U.files['snd/b-' + id + '.mp3'], both = book && U.acc.demo && U.acc.book && U.acc.demo !== U.acc.book ? (U.uk.includes(id) ? '這個字美式和英式的念法不一樣，念哪一種都對。' : '這個字美式和英式的念法一樣。') : '';
+  const listenBtns = () => [h('button', { class: 'soft', on: async () => { if (!listening) play(await demo(id)); } }, demoName()), book && h('button', { class: 'soft', on: async () => { if (!listening) play(await bookSound(id)); } }, U.acc.book ? `聽${ACC[U.acc.book]}（課本錄音）` : '聽課本'), mine && h('button', { class: 'soft', on: () => { if (!listening) play(raw(mine, 16000)); } }, '聽我剛才念的')];
   const nextId = () => ORDER[i + 1], nextBtn = (big) => h('button', { class: big ? 'main' : 'soft', on: leave(() => (nextId() ? word(nextId()) : map())) }, nextId() ? '下一個：' + nextId() : '看全部的字');
   const paint = (...k) => panel.replaceChildren(...k.flat().filter(Boolean)), mark = (n, c) => { for (const e of tiles.children) e.classList.remove('bad', 'warn', 'good'); if (n !== null) { const e = tiles.querySelector(`[data-n="${n}"]`); if (e) e.classList.add(c); } };
-  const idle = () => paint(h('h2', {}, '先聽，再念'), h('p', {}, '按下面的按鈕，看到「請念」再開口。'), h('div', { class: 'acts' }, listenBtns()));
+  const idle = () => paint(h('h2', {}, '先聽，再念'), h('p', {}, '按下面的按鈕，看到「請念」再開口。'), h('div', { class: 'acts' }, listenBtns()), both && h('p', { class: 'dim', id: 'acc' }, both));
   const label = (t, c) => { btn.lastChild.textContent = t; btn.className = 'mic ' + (c || ''); };
   async function press() {
     if (listening) { listening.cancel(); return; } if (busy) return; busy = true; hush(); mark(null); ctx();
@@ -159,7 +160,7 @@ async function trayList() {
   show(back(leave), h('header', { class: 'top' }, h('h1', {}, '待判匣')),
     !pass && h('section', { class: 'card' }, h('h2', {}, '要不要留到下次？'), h('p', {}, '現在這些聲音只在記憶體，關掉網頁就沒了。設一個大人密碼，聲音會先上鎖再存在這台裝置，就算 iPad 做 iCloud 備份，帶走的也只是打不開的亂碼。'), h('div', { class: 'line' }, p1, h('button', { class: 'soft', on: async () => { if (p1.value.length < 6) { pm.textContent = '至少 6 個字。'; return; } pm.textContent = '設定中…'; await store.setPass(p1.value); trayList(); } }, '設密碼')), pm),
     T.length ? T.map((e) => { const v = h('span', { class: 'verdict' }), set = (x) => async () => { await store.markTray(e.id, x); e.v = x; draw(); }, draw = () => v.replaceChildren(...['對', '偏', '不確定'].map((x) => h('button', { class: 'pick' + (e.v === x ? ' sel' : ''), 'aria-pressed': e.v === x ? 'true' : 'false', on: set(x) }, x))); draw();
-      const card = h('section', { class: 'card item' }, h('div', { class: 'line' }, h('b', { class: 'en big' }, e.w), h('span', { class: 'badge ' + HUE[e.who] }, name(e.who)), h('span', { class: 'dim' }, new Date(e.t).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }))), h('p', {}, REASON(e)), h('div', { class: 'acts' }, h('button', { class: 'soft', on: async () => play(raw(await store.traySound(e.id), 16000)) }, '聽'), U && e.u === U.id && W[e.w] && h('button', { class: 'soft', on: async () => play(await demo(e.w)) }, '聽示範'), v, sure('刪掉', '確定刪掉', async () => { await store.delTray(e.id); trayList(); }))); return card; }) : h('section', { class: 'card' }, h('p', { class: 'dim' }, '現在沒有要判的聲音。')),
+      const card = h('section', { class: 'card item' }, h('div', { class: 'line' }, h('b', { class: 'en big' }, e.w), h('span', { class: 'badge ' + HUE[e.who] }, name(e.who)), h('span', { class: 'dim' }, new Date(e.t).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }))), h('p', {}, REASON(e)), h('div', { class: 'acts' }, h('button', { class: 'soft', on: async () => play(raw(await store.traySound(e.id), 16000)) }, '聽'), U && e.u === U.id && W[e.w] && h('button', { class: 'soft', on: async () => play(await demo(e.w)) }, demoName()), v, sure('刪掉', '確定刪掉', async () => { await store.delTray(e.id); trayList(); }))); return card; }) : h('section', { class: 'card' }, h('p', { class: 'dim' }, '現在沒有要判的聲音。')),
     T.length ? h('section', { class: 'card' }, h('div', { class: 'acts' }, sure('全部刪掉', '確定全部刪掉', async () => { await store.clearTray(); trayList(); }))) : null);
 }
 async function bench() {

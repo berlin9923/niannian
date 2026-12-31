@@ -31,5 +31,7 @@ function unit(u, files, sounds) {
   }
   const fam = (u.fam || []).map(([t, ws]) => [String(t).slice(0, 16), ws.map((x) => (W[x] ? x : bad(x)))]), order = fam.flatMap((f) => f[1]); if (order.length !== u.words.length || new Set(order).size !== order.length) no('教材檔的字和分組對不起來');
   if (!L || !L.A || !L.B || !['A0', 'B0', 'W', 'gate', 'gateB', 'many', 'k0', 'k1', 'k2', 'near'].every((k) => num(L[k])) || ![...Object.values(L.A), ...Object.values(L.B)].every(num)) no('教材檔裡沒有寬嚴的設定');
-  return { W, fam, order, uk: (u.uk || []).filter((x) => W[x]), lim: L };
+  // acc：示範音（demo）和課本錄音（book）各是哪一種口音，量過才寫。第一版的教材檔沒有這一格，只有 uk（兩種口音念法不同的字）；寫了 uk 就表示課本是英式
+  const uk = (u.uk || []).filter((x) => W[x]), ok = (v) => (v === 'us' || v === 'uk' ? v : ''), acc = u.acc ? { demo: ok(u.acc.demo), book: ok(u.acc.book) } : uk.length ? { demo: 'us', book: 'uk' } : { demo: '', book: '' };
+  return { W, fam, order, uk, acc, lim: L };
 }

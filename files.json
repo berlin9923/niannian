@@ -1,5 +1,5 @@
 {
-"version": "13c5a63c",
+"version": "efcabfdf",
 "files": [
 {
 "path": "mic-worklet.js",
@@ -68,15 +68,15 @@
 "type": "text/javascript; charset=utf-8"
 },
 {
-"path": "pack.js",
-"size": 4415,
-"sha256": "5a15cfbe9d7ac6ae8a80f1469a89426d1a3edf93d16336500e6eee91ade16234",
-"type": "text/javascript; charset=utf-8"
-},
-{
 "path": "ear-worker.js",
 "size": 4772,
 "sha256": "0fff3f3bbdb041e49ce2b97d1bb4a3b98506915f40e443e22ee718ffd0a00ed9",
+"type": "text/javascript; charset=utf-8"
+},
+{
+"path": "pack.js",
+"size": 4826,
+"sha256": "91d060791e7981cb5de5533af4f3ad647ae1aa85ec11d970335a387a1deaac85",
 "type": "text/javascript; charset=utf-8"
 },
 {
@@ -153,8 +153,8 @@
 },
 {
 "path": "app.js",
-"size": 29751,
-"sha256": "cd40805b7d747579025aabeb05d72d126df0e4c3c146c8729006d36243f69da9",
+"size": 30116,
+"sha256": "c88c83a29c97799c142d95236a3f56cee6d9f2bed31206264d4a1b3a63c44057",
 "type": "text/javascript; charset=utf-8"
 },
 {
